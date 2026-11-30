@@ -176,19 +176,32 @@ See the LICENSE file in the repository root for full license text.
       my: $("myCall"), dx: $("dxCall"), rst: $("myRST"), name: $("myName"), qth: $("myQTH"), rig: $("myRIG"),
       hwcpy: $("hwcpy"), template: $("qsoText"), modeHint: $("modeHint"), list: $("overLines"),
       empty: $("overEmpty"), showMorse: $("overShowMorse"), copy: $("overCopy"), copyMorse: $("overCopyMorse"),
-      prosigns: $("prosignBar")
+      prosigns: $("prosignBar"), templateBox: $("templateBox"),
+      emptyText: $("overEmptyText"), emptyAction: $("overEmptyAction"), overCard: $("overCard")
     };
     if (!els.my || !els.list) return;
 
     let over = { lines: [], sequence: [], words: 0 };
     const profile = () => (document.querySelector('input[name="profile"]:checked') || {}).value || "relaxed";
 
-    function loadTemplate() {
+    // Custom mode: open the template box; when the user just chose Custom,
+    // also take them there (not on page load, so the page doesn't jump).
+    function loadTemplate({ chosen = false } = {}) {
       const p = profile();
       els.template.value = p === "custom" ? (app.get("customTemplate") || "") : TEMPLATES[p].join("\n");
       els.template.readOnly = false;
       els.modeHint.textContent = MODE_HINTS[p];
+      if (p === "custom") {
+        if (chosen) showTemplate();
+        else els.templateBox.open = true;
+      }
       update();
+    }
+
+    function showTemplate() {
+      els.templateBox.open = true;
+      els.template.focus();
+      els.templateBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
 
     function update() {
@@ -198,6 +211,14 @@ See the LICENSE file in the repository root for full license text.
         name: els.name.value, qth: els.qth.value, rig: els.rig.value, hwcpy: els.hwcpy.checked
       });
       over = core.buildOver(lines);
+      // Say exactly what is missing
+      const customEmpty = profile() === "custom" && !els.template.value.trim();
+      const missing = [!els.my.value.trim() && "your callsign", !els.dx.value.trim() && "their callsign"].filter(Boolean);
+      els.template.classList.toggle("needs-input", customEmpty);
+      els.emptyText.textContent = customEmpty
+        ? "Custom mode: write your template under Template and prosigns."
+        : missing.length ? `Add ${missing.join(" and ")} to build your over.` : "This template produces no lines. Check the template.";
+      els.emptyAction.hidden = !customEmpty;
       els.empty.hidden = lines.length > 0;
       els.list.hidden = lines.length === 0;
       renderOver(els.list, over, { showMorse: els.showMorse.checked, highlightCalls: [els.my.value, els.dx.value] });
@@ -229,17 +250,36 @@ See the LICENSE file in the repository root for full license text.
 
     document.querySelectorAll('input[name="profile"]').forEach((r) => r.addEventListener("change", () => {
       app.set("profile", profile());
-      loadTemplate();
+      loadTemplate({ chosen: true });
     }));
+    // "input" covers typing; "change" also catches values the browser fills in
+    // (autofill, form restore, some phone keyboards) without an input event.
     for (const el of [els.my, els.dx, els.rst, els.name, els.qth, els.rig, els.template]) {
-      el.addEventListener("input", () => {
+      const onEdit = () => {
         if (el !== els.template && el !== els.dx && el !== els.rst) app.set(el.id, el.value);
         update();
-      });
+      };
+      el.addEventListener("input", onEdit);
+      el.addEventListener("change", onEdit);
+      if (el !== els.template) {
+        // Enter: rebuild and close the phone keyboard so the over is visible
+        el.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter") return;
+          e.preventDefault();
+          onEdit();
+          el.blur();
+          els.overCard.scrollIntoView({ block: "nearest", behavior: "smooth" });   // no-op when already visible
+        });
+      }
     }
+    // Rebuild whenever Practice is shown or the page is restored, so the over
+    // always matches the fields whatever filled them in.
+    document.addEventListener("cwbuddy:view", (e) => { if (e.detail.name === "practice") update(); });
+    window.addEventListener("pageshow", () => update());
     els.hwcpy.addEventListener("change", () => { app.set("hwcpy", els.hwcpy.checked); update(); });
     els.showMorse.addEventListener("change", () => { app.set("overShowMorse", els.showMorse.checked); update(); });
 
+    els.emptyAction.addEventListener("click", showTemplate);
     els.copy.addEventListener("click", () => app.copy(overAsText(over), els.copy));
     els.copyMorse.addEventListener("click", () => app.copy(overAsMorse(over), els.copyMorse));
 

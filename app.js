@@ -56,6 +56,7 @@ See the LICENSE file in the repository root for full license text.
       else b.removeAttribute("aria-current");
     });
     store.set("view", name);
+    document.dispatchEvent(new CustomEvent("cwbuddy:view", { detail: { name } }));
     if (focusId && $(focusId)) {
       const details = $(focusId).closest("details");
       if (details) details.open = true;

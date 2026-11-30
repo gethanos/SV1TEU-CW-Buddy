@@ -77,10 +77,12 @@ Practice builds an over from a template and your station details, and plays it a
 - **Short:** overs for the middle of a contact.
 - **Relaxed:** a complete, friendly QSO with name, QTH, rig and closing.
 - **Formal:** ITU procedure with prosigns (`<KA>`, `<AR>`, `<BT>`, `<KN>`, `<VA>`).
-- **Custom:** your own template, one line per over.
+- **Custom:** your own template, one line per over. Choosing Custom opens **Template and prosigns** for you to write it; the over appears as soon as the template has a line.
 
 ### Station details
 Your callsign, their callsign, the RST you send, and optionally your name, QTH and rig. Both callsign fields start empty, so enter yours before first use (or use **Edit** on Your reply). Your details are remembered in this browser and also used by Your reply. Tick **End with "HW CPY?"** to add `HW CPY? {DX} DE {MY} KN` before the closing line (Formal mode already includes it).
+
+Your over updates as you type; pressing **Enter** in a field also rebuilds it (and closes the keyboard on a phone). If it stays empty, the message there says what is missing.
 
 ### Template and prosigns
 Templates use these placeholders:

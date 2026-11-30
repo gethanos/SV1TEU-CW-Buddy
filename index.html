@@ -219,25 +219,28 @@ See the LICENSE file in the repository root for full license text.
           </div>
         </details>
 
-        <details class="disclosure">
+        <details id="templateBox" class="disclosure">
           <summary>Template and prosigns</summary>
           <div class="disclosure-body">
             <label for="qsoText" class="sr-only">QSO template</label>
-            <textarea id="qsoText" class="mono" rows="7" spellcheck="false"></textarea>
+            <textarea id="qsoText" class="mono" rows="7" spellcheck="false" placeholder="One line per over, for example:&#10;{DX} DE {MY} UR RST {RST} {RST}&#10;NAME {NAME} QTH {QTH}&#10;HW? {DX} DE {MY} &lt;KN&gt;"></textarea>
             <div id="prosignBar" class="chips" aria-label="Insert a prosign"></div>
             <p class="hint">Prosigns are sent as one character, without letter gaps.</p>
           </div>
         </details>
       </section>
 
-      <section class="card card-over" aria-labelledby="overTitle">
+      <section id="overCard" class="card card-over" aria-labelledby="overTitle">
         <div class="card-head">
           <h2 id="overTitle">Your over</h2>
           <label class="check check-sm"><input type="checkbox" id="overShowMorse" checked> Show Morse</label>
           <button type="button" id="overCopy" class="btn push"><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg>Copy text</button>
           <button type="button" id="overCopyMorse" class="btn"><svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg>Copy Morse</button>
         </div>
-        <p id="overEmpty" class="empty" hidden>Enter your callsign and theirs to build an over.</p>
+        <p id="overEmpty" class="empty" hidden>
+          <span id="overEmptyText">Enter your callsign and theirs to build an over.</span>
+          <button type="button" id="overEmptyAction" class="btn btn-sm" hidden>Write the template</button>
+        </p>
         <ol id="overLines" class="over over-scroll"></ol>
 
         <div class="player">

@@ -274,6 +274,9 @@ input[type="range"] { width: 100%; accent-color: var(--amber); }
 .card-over .over-text { font-size: 21px; }
 .card-over .over-morse { font-size: 14px; }
 .disclosure { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0 14px; }
+/* Custom mode with an empty template: show where to write */
+textarea.needs-input { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(245, 165, 36, 0.25); }
+.empty .btn-sm { margin-left: 8px; }
 .disclosure summary { min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 500; cursor: pointer; }
 .disclosure-body { display: flex; flex-direction: column; gap: 12px; padding-bottom: 14px; }
 .player { margin-top: auto; border-top: 1px solid var(--line); background: var(--bar); padding: 14px 20px; display: flex; flex-direction: column; gap: 12px; }
