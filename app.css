@@ -277,7 +277,18 @@ input[type="range"] { width: 100%; accent-color: var(--amber); }
 /* Custom mode with an empty template: show where to write */
 textarea.needs-input { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(245, 165, 36, 0.25); }
 .empty .btn-sm { margin-left: 8px; }
-.disclosure summary { min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 500; cursor: pointer; }
+/* Collapsible sections: a flex summary loses the browser's own marker,
+   so draw a chevron that points down when closed and up when open */
+.disclosure summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 500; cursor: pointer; list-style: none; }
+.disclosure summary::-webkit-details-marker { display: none; }
+.disclosure summary::after {
+  content: ""; flex: 0 0 auto; width: 8px; height: 8px; margin: -4px 4px 0 0;
+  border-right: 2px solid var(--text-2); border-bottom: 2px solid var(--text-2);
+  transform: rotate(45deg); transition: transform 0.15s;
+}
+.disclosure[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.disclosure summary:hover { color: var(--amber-2); }
+.disclosure summary:hover::after { border-color: var(--amber-2); }
 .disclosure-body { display: flex; flex-direction: column; gap: 12px; padding-bottom: 14px; }
 .player { margin-top: auto; border-top: 1px solid var(--line); background: var(--bar); padding: 14px 20px; display: flex; flex-direction: column; gap: 12px; }
 .progress { height: 5px; background: var(--bg); border-radius: 3px; overflow: hidden; }
